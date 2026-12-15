@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margen · Mis notas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegación">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">▤</span>
+        margen
+      </div>
+
+      <button class="primary" id="new-note" type="button">＋ Nueva nota</button>
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Buscar notas"
+               aria-label="Buscar notas">
+      </label>
+
+      <nav id="navigation" aria-label="Biblioteca y libretas">
+        <h2 class="eyebrow">Biblioteca</h2>
+        <button type="button" data-view="all" aria-pressed="true">
+          Todas las notas <span id="all-count"></span>
+        </button>
+        <button type="button" data-view="favorites" aria-pressed="false">
+          Favoritas <span id="favorite-count"></span>
+        </button>
+        <button type="button" data-view="archived" aria-pressed="false">Archivadas</button>
+
+        <h2 class="eyebrow">Libretas</h2>
+        <button type="button" data-view="Personal" aria-pressed="false">
+          <i class="dot personal" aria-hidden="true"></i> Personal
+        </button>
+        <button type="button" data-view="Trabajo" aria-pressed="false">
+          <i class="dot trabajo" aria-hidden="true"></i> Trabajo
+        </button>
+        <button type="button" data-view="Ideas" aria-pressed="false">
+          <i class="dot ideas" aria-hidden="true"></i> Ideas
+        </button>
+      </nav>
+
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">LM</span>
+        <div><strong>Lucía Martín</strong><small>Espacio personal</small></div>
+      </div>
+    </aside>
+
+    <section class="library" aria-labelledby="library-title">
+      <header class="library-header">
+        <p class="eyebrow">Mi biblioteca</p>
+        <h1 id="library-title">Todas las notas</h1>
+        <div class="list-controls">
+          <span id="list-count" aria-live="polite"></span>
+          <select id="sort" aria-label="Orden de las notas">
+            <option value="recent">Recientes</option>
+            <option value="oldest">Más antiguas</option>
+            <option value="title">Por título</option>
+          </select>
+        </div>
+      </header>
+      <div class="note-list" id="note-list"></div>
+    </section>
+
+    <main class="workspace" aria-label="Editor de notas">
+      <p id="empty-editor" class="empty" hidden>Selecciona una nota o crea una nueva.</p>
+
+      <section id="editor" aria-label="Nota abierta">
+        <header class="topbar">
+          <span id="breadcrumb">Personal › Plan de la semana</span>
+          <span id="status" role="status"></span>
+          <button id="favorite" class="icon-button" type="button"
+                  aria-label="Marcar como favorita" aria-pressed="false">☆</button>
+          <button id="archive" class="icon-button" type="button">Archivar</button>
+        </header>
+
+        <div class="editor-area">
+          <div class="sheet">
+            <div class="toolbar" role="group" aria-label="Formato de texto">
+              <button type="button" data-command="formatBlock" data-value="p">Texto normal</button>
+              <button type="button" data-command="bold" aria-label="Negrita"><b>B</b></button>
+              <button type="button" data-command="italic" aria-label="Cursiva"><i>I</i></button>
+              <button type="button" data-command="insertUnorderedList"
+                      aria-label="Lista con viñetas">☷</button>
+              <button id="add-task" type="button" aria-label="Insertar una tarea">☑</button>
+            </div>
+
+            <div class="paper">
+              <div class="note-meta">
+                <select id="folder" aria-label="Libreta de la nota">
+                  <option>Personal</option>
+                  <option>Trabajo</option>
+                  <option>Ideas</option>
+                </select>
+                <time id="date"></time>
+              </div>
+              <input id="title" class="note-title" type="text"
+                     aria-label="Título de la nota" placeholder="Sin título">
+              <div id="body" class="note-body" contenteditable="true"
+                   role="textbox" aria-label="Contenido de la nota"
+                   aria-multiline="true" spellcheck="true"></div>
+            </div>
+          </div>
+          <footer class="editor-footer">
+            <span id="word-count"></span>
+            <span id="edited"></span>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
